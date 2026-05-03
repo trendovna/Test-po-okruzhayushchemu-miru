@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Тест по окружающему миру — 3 класс</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 50%, #f1f8e9 100%);
+            min-height: 100vh;
+            color: #2e3a2e;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2e7d32, #1565c0);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .header::before {
+            content: '🌿🌍🌻🦋🌈';
+            position: absolute;
+            top: 10px;
+            left: 0;
+            right: 0;
+            font-size: 24px;
+            letter-spacing: 20px;
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .header h1 {
+            font-size: 2em;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            margin-top: 8px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .progress-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        .progress-bar-bg {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #2196f3);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 8px;
+            font-weight: 700;
+            color: #2e7d32;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin: 30px 0 15px;
+            font-size: 1.3em;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(76,175,80,0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title.blue {
+            background: linear-gradient(135deg, #1565c0, #42a5f5);
+            box-shadow: 0 3px 10px rgba(21,101,192,0.3);
+        }
+
+        .section-title.orange {
+            background: linear-gradient(135deg, #ef6c00, #ff9800);
+            box-shadow: 0 3px 10px rgba(239,108,0,0.3);
+        }
+
+        .section-title.purple {
+            background: linear-gradient(135deg, #6a1b9a, #ab47bc);
+            box-shadow: 0 3px 10px rgba(106,27,154,0.3);
+        }
+
+        .section-title.teal {
+            background: linear-gradient(135deg, #00695c, #26a69a);
+            box-shadow: 0 3px 10px rgba(0,105,92,0.3);
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid #4caf50;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .question-card.blue-border { border-left-color: #1565c0; }
+        .question-card.orange-border { border-left-color: #ef6c00; }
+        .question-card.purple-border { border-left-color: #6a1b9a; }
+        .question-card.teal-border { border-left-color: #00695c; }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: 700;
+            margin-right: 10px;
+            font-size: 0.95em;
+        }
+
+        .question-type {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .question-type.blue { background: #e3f2fd; color: #1565c0; }
+        .question-type.orange { background: #fff3e0; color: #ef6c00; }
+        .question-type.purple { background: #f3e5f5; color: #6a1b9a; }
+        .question-type.teal { background: #e0f2f1; color: #00695c; }
+
+        .question-text {
+            font-size: 1.05em;
+            font-weight: 600;
+            margin: 10px 0 15px;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin: 6px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fafafa;
+        }
+
+        .options label:hover {
+            border-color: #4caf50;
+            background: #f1f8e9;
+        }
+
+        .options input[type="radio"],
+        .options input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            accent-color: #4caf50;
+            cursor: pointer;
+        }
+
+        .options label input:checked + span {
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .options label:has(input:checked) {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        /* Стили для сопоставления */
+        .match-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 8px 0;
+            flex-wrap: wrap;
+        }
+
+        .match-item {
+            background: #e8f5e9;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            min-width: 150px;
+            flex: 1;
+        }
+
+        .match-select {
+            padding: 10px 15px;
+            border: 2px solid #c8e6c9;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: 'Nunito', sans-serif;
+            background: white;
+            cursor: pointer;
+            min-width: 250px;
+            flex: 2;
+            transition: border-color 0.2s;
+        }
+
+        .match-select:focus {
+            outline: none;
+            border-color: #4caf50;
+        }
+
+        /* Стили для порядка */
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+            padding: 12px 15px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            cursor: grab;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .order-item:active {
+            cursor: grabbing;
+            background: #e8f5e9;
+        }
+
+        .order-item.dragging {
+            opacity: 0.5;
+            background: #e8f5e9;
+        }
+
+        .order-number {
+            background: #1565c0;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .order-text {
+            flex: 1;
+            font-weight: 600;
+        }
+
+        .order-arrows {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .order-arrows button {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            border-radius: 5px;
+            padding: 3px 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.2s;
+        }
+
+        .order-arrows button:hover {
+            background: #bbdefb;
+        }
+
+        /* Стили для продолжить предложение */
+        .sentence-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #c8e6c9;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: 'Nunito', sans-serif;
+            background: #f1f8e9;
+            transition: border-color 0.2s;
+        }
+
+        .sentence-input:focus {
+            outline: none;
+            border-color: #4caf50;
+        }
+
+        /* Кнопки */
+        .btn-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .btn {
+            padding: 15px 50px;
+            font-size: 1.2em;
+            font-weight: 700;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Nunito', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            box-shadow: 0 4px 15px rgba(46,125,50,0.4);
+        }
+
+        .btn-check:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(46,125,50,0.5);
+        }
+
+        .btn-retry {
+            background: linear-gradient(135deg, #1565c0, #42a5f5);
+            color: white;
+            box-shadow: 0 4px 15px rgba(21,101,192,0.4);
+            margin-left: 15px;
+        }
+
+        .btn-retry:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(21,101,192,0.5);
+        }
+
+        /* Результат */
+        .result-container {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+        }
+
+        .result-container.excellent::before { background: linear-gradient(90deg, #2e7d32, #4caf50); }
+        .result-container.good::before { background: linear-gradient(90deg, #1565c0, #42a5f5); }
+        .result-container.satisfactory::before { background: linear-gradient(90deg, #ef6c00, #ff9800); }
+        .result-container.bad::before { background: linear-gradient(90deg, #c62828, #ef5350); }
+
+        .result-emoji {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .result-grade {
+            font-size: 2em;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+
+        .result-score {
+            font-size: 1.3em;
+            color: #555;
+            margin: 10px 0;
+        }
+
+        .result-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .result-bar-fill {
+            height: 100%;
+            border-radius: 15px;
+            transition: width 1.5s ease;
+            width: 0%;
+        }
+
+        .result-bar-fill.excellent { background: linear-gradient(90deg, #2e7d32, #4caf50); }
+        .result-bar-fill.good { background: linear-gradient(90deg, #1565c0, #42a5f5); }
+        .result-bar-fill.satisfactory { background: linear-gradient(90deg, #ef6c00, #ff9800); }
+        .result-bar-fill.bad { background: linear-gradient(90deg, #c62828, #ef5350); }
+
+        /* Подсветка ответов */
+        .correct {
+            background: #e8f5e9 !important;
+            border-color: #4caf50 !important;
+        }
+
+        .incorrect {
+            background: #ffebee !important;
+            border-color: #ef5350 !important;
+        }
+
+        .answer-feedback {
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-weight: 600;
+            display: none;
+        }
+
+        .answer-feedback.show { display: block; }
+        .answer-feedback.correct-fb { background: #e8f5e9; color: #2e7d32; }
+        .answer-feedback.incorrect-fb { background: #ffebee; color: #c62828; }
+
+        /* Таймер */
+        .timer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+            font-weight: 700;
+            color: #2e7d32;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timer-icon {
+            font-size: 1.2em;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.4em; }
+            .question-card { padding: 15px; }
+            .match-row { flex-direction: column; }
+            .match-select { min-width: 100%; }
+            .btn { padding: 12px 30px; font-size: 1em; }
+            .timer { bottom: 10px; right: 10px; padding: 8px 15px; font-size: 0.9em; }
+        }
+
+        /* Анимация появления */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-card {
+            animation: slideIn 0.3s ease forwards;
+        }
+
+        .question-card:nth-child(1) { animation-delay: 0.05s; }
+        .question-card:nth-child(2) { animation-delay: 0.1s; }
+        .question-card:nth-child(3) { animation-delay: 0.15s; }
+        .question-card:nth-child(4) { animation-delay: 0.2s; }
+        .question-card:nth-child(5) { animation-delay: 0.25s; }
+
+        .disabled-overlay {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .start-screen {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+
+        .start-screen h2 {
+            font-size: 1.8em;
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .start-screen p {
+            font-size: 1.1em;
+            color: #555;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .start-screen .info-box {
+            background: #e8f5e9;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .start-screen .info-box p {
+            margin: 5px 0;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            padding: 18px 60px;
+            font-size: 1.3em;
+            font-weight: 700;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(46,125,50,0.4);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(46,125,50,0.5);
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🌿 Тест по окружающему миру 🌍</h1>
+    <p>3 класс · Программа А.А. Плешакова</p>
+</div>
+
+<div class="container">
+
+    <!-- Начальный экран -->
+    <div id="startScreen" class="start-screen">
+        <h2>🎯 Добро пожаловать!</h2>
+        <p>Перед тобой тест по окружающему миру, состоящий из <strong>40 вопросов</strong>.</p>
+        <div class="info-box">
+            <p>📋 <strong>Типы заданий:</strong></p>
+            <p>• Выбери один правильный ответ</p>
+            <p>• Выбери все правильные ответы</p>
+            <p>• Соотнеси понятия с определениями</p>
+            <p>• Расставь элементы в правильном порядке</p>
+            <p>• Выбери верное продолжение предложения</p>
+        </div>
+        <p>🏆 <strong>Система оценивания:</strong></p>
+        <p>✅ Отлично — 90-100% (36-40 баллов)</p>
+        <p>👍 Хорошо — 70-89% (28-35 баллов)</p>
+        <p>📝 Удовлетворительно — 50-69% (20-27 баллов)</p>
+        <p>⚠️ Неудовлетворительно — менее 50% (менее 20 баллов)</p>
+        <br>
+        <button class="btn-start" onclick="startTest()">🚀 Начать тест</button>
+    </div>
+
+    <!-- Тест -->
+    <div id="testContainer" class="hidden">
+        <div class="progress-container">
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+            <div class="progress-text">Выполнено: <span id="progressText">0</span> из 40</div>
+        </div>
+
+        <!-- Раздел 1 -->
+        <div class="section-title">🔹 Раздел 1: Как устроен мир</div>
+
+        <!-- Вопрос 1: Одиночный выбор -->
+        <div class="question-card" id="q1-card">
+            <span class="question-number">1</span>
+            <span class="question-type">Одиночный выбор</span>
+            <div class="question-text">Что НЕ относится к объектам живой природы?</div>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a" onchange="updateProgress()"><span>а) берёза</span></label>
+                <label><input type="radio" name="q1" value="b" onchange="updateProgress()"><span>б) камень</span></label>
+                <label><input type="radio" name="q1" value="c" onchange="updateProgress()"><span>в) бабочка</span></label>
+                <label><input type="radio" name="q1" value="d" onchange="updateProgress()"><span>г) человек</span></label>
+            </div>
+            <div class="answer-feedback" id="q1-feedback"></div>
+        </div>
+
+        <!-- Вопрос 2: Одиночный выбор -->
+        <div class="question-card" id="q2-card">
+            <span class="question-number">2</span>
+            <span class="question-type">Одиночный выбор</span>
+            <div class="question-text">Как называется наука о связях между живыми существами и окружающей средой?</div>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a" onchange="updateProgress()"><span>а) биология</span></label>
+                <label><input type="radio" name="q2" value="b" onchange="updateProgress()"><span>б) география</span></label>
+                <label><input type="radio" name="q2" value="c" onchange="updateProgress()"><span>в) экология</span></label>
+                <label><input type="radio" name="q2" value="d" onchange="updateProgress()"><span>г) астрономия</span></label>
+            </div>
+            <div class="answer-feedback" id="q2-feedback"></div>
+        </div>
+
+        <!-- Вопрос 3: Сопоставление -->
+        <div class="question-card blue-border" id="q3-card">
+            <span class="question-number">3</span>
+            <span class="question-type blue">Сопоставление</span>
+            <div class="question-text">Установите соответствие между понятиями и их определениями:</div>
+            <div class="match-row">
+                <div class="match-item">1) Семья</div>
+                <select class="match-select" id="q3_1" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) Все люди Земли</option>
+                    <option value="b">Б) Близкие родственники, живущие вместе</option>
+                    <option value="c">В) Люди одной национальности</option>
+                    <option value="d">Г) Страна с определёнными законами</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">2) Народ</div>
+                <select class="match-select" id="q3_2" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) Все люди Земли</option>
+                    <option value="b">Б) Близкие родственники, живущие вместе</option>
+                    <option value="c">В) Люди одной национальности</option>
+                    <option value="d">Г) Страна с определёнными законами</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">3) Государство</div>
+                <select class="match-select" id="q3_3" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) Все люди Земли</option>
+                    <option value="b">Б) Близкие родственники, живущие вместе</option>
+                    <option value="c">В) Люди одной национальности</option>
+                    <option value="d">Г) Страна с определёнными законами</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">4) Человечество</div>
+                <select class="match-select" id="q3_4" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) Все люди Земли</option>
+                    <option value="b">Б) Близкие родственники, живущие вместе</option>
+                    <option value="c">В) Люди одной национальности</option>
+                    <option value="d">Г) Страна с определёнными законами</option>
+                </select>
+            </div>
+            <div class="answer-feedback" id="q3-feedback"></div>
+        </div>
+
+        <!-- Вопрос 4: Множественный выбор -->
+        <div class="question-card orange-border" id="q4-card">
+            <span class="question-number">4</span>
+            <span class="question-type orange">Множественный выбор</span>
+            <div class="question-text">Выберите ВСЕ верные утверждения о роли природы в жизни человека:</div>
+            <div class="options">
+                <label><input type="checkbox" name="q4" value="a" onchange="updateProgress()"><span>а) Природа даёт нам воздух, воду, пищу</span></label>
+                <label><input type="checkbox" name="q4" value="b" onchange="updateProgress()"><span>б) Природа — источник материалов для строительства и одежды</span></label>
+                <label><input type="checkbox" name="q4" value="c" onchange="updateProgress()"><span>в) Природа мешает развитию цивилизации</span></label>
+                <label><input type="checkbox" name="q4" value="d" onchange="updateProgress()"><span>г) Природа вдохновляет художников, поэтов, музыкантов</span></label>
+                <label><input type="checkbox" name="q4" value="e" onchange="updateProgress()"><span>д) Природа помогает сохранять здоровье</span></label>
+            </div>
+            <div class="answer-feedback" id="q4-feedback"></div>
+        </div>
+
+        <!-- Вопрос 5: Продолжить предложение -->
+        <div class="question-card purple-border" id="q5-card">
+            <span class="question-number">5</span>
+            <span class="question-type purple">Продолжить предложение</span>
+            <div class="question-text">Человек отличается от животных тем, что он...</div>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a" onchange="updateProgress()"><span>а) умеет бегать быстрее всех</span></label>
+                <label><input type="radio" name="q5" value="b" onchange="updateProgress()"><span>б) обладает разумом и способен создавать орудия труда</span></label>
+                <label><input type="radio" name="q5" value="c" onchange="updateProgress()"><span>в) живёт в стае</span></label>
+                <label><input type="radio" name="q5" value="d" onchange="updateProgress()"><span>г) питается только растительной пищей</span></label>
+            </div>
+            <div class="answer-feedback" id="q5-feedback"></div>
+        </div>
+
+        <!-- Вопрос 6: Расставить по порядку -->
+        <div class="question-card teal-border" id="q6-card">
+            <span class="question-number">6</span>
+            <span class="question-type teal">Расставить по порядку</span>
+            <div class="question-text">Расставьте этапы познания мира в правильном порядке (используйте стрелки ↑↓):</div>
+            <div id="q6-order">
+                <div class="order-item" data-index="0">
+                    <span class="order-number">1</span>
+                    <span class="order-text">Представление нового (воображение)</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q6', 0)" title="Вверх">↑</button>
+                        <button onclick="moveDown('q6', 0)" title="Вниз">↓</button>
+                    </div>
+                </div>
+                <div class="order-item" data-index="1">
+                    <span class="order-number">2</span>
+                    <span class="order-text">Обдумывание (мышление)</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q6', 1)" title="Вверх">↑</button>
+                        <button onclick="moveDown('q6', 1)" title="Вниз">↓</button>
+                    </div>
+                </div>
+                <div class="order-item" data-index="2">
+                    <span class="order-number">3</span>
+                    <span class="order-text">Восприятие информации органами чувств</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q6', 2)" title="Вверх">↑</button>
+                        <button onclick="moveDown('q6', 2)" title="Вниз">↓</button>
+                    </div>
+                </div>
+                <div class="order-item" data-index="3">
+                    <span class="order-number">4</span>
+                    <span class="order-text">Запоминание (память)</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q6', 3)" title="Вверх">↑</button>
+                        <button onclick="moveDown('q6', 3)" title="Вниз">↓</button>
+                    </div>
+                </div>
+            </div>
+            <div class="answer-feedback" id="q6-feedback"></div>
+        </div>
+
+        <!-- Вопрос 7: Одиночный выбор -->
+        <div class="question-card" id="q7-card">
+            <span class="question-number">7</span>
+            <span class="question-type">Одиночный выбор</span>
+            <div class="question-text">Что такое заповедник?</div>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a" onchange="updateProgress()"><span>а) Место для отдыха туристов</span></label>
+                <label><input type="radio" name="q7" value="b" onchange="updateProgress()"><span>б) Территория, где запрещена хозяйственная деятельность для охраны природы</span></label>
+                <label><input type="radio" name="q7" value="c" onchange="updateProgress()"><span>в) Парк с аттракционами</span></label>
+                <label><input type="radio" name="q7" value="d" onchange="updateProgress()"><span>г) Ферма для разведения животных</span></label>
+            </div>
+            <div class="answer-feedback" id="q7-feedback"></div>
+        </div>
+
+        <!-- Раздел 2 -->
+        <div class="section-title blue">💧 Раздел 2: Эта удивительная природа</div>
+
+        <!-- Вопрос 8 -->
+        <div class="question-card blue-border" id="q8-card">
+            <span class="question-number">8</span>
+            <span class="question-type blue">Одиночный выбор</span>
+            <div class="question-text">Из чего состоят все тела в природе?</div>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a" onchange="updateProgress()"><span>а) из клеток</span></label>
+                <label><input type="radio" name="q8" value="b" onchange="updateProgress()"><span>б) из веществ</span></label>
+                <label><input type="radio" name="q8" value="c" onchange="updateProgress()"><span>в) из энергии</span></label>
+                <label><input type="radio" name="q8" value="d" onchange="updateProgress()"><span>г) из воздуха</span></label>
+            </div>
+            <div class="answer-feedback" id="q8-feedback"></div>
+        </div>
+
+        <!-- Вопрос 9: Сопоставление -->
+        <div class="question-card blue-border" id="q9-card">
+            <span class="question-number">9</span>
+            <span class="question-type blue">Сопоставление</span>
+            <div class="question-text">Соотнесите состояния воды и их примеры:</div>
+            <div class="match-row">
+                <div class="match-item">1) Твёрдое</div>
+                <select class="match-select" id="q9_1" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) пар, туман</option>
+                    <option value="b">Б) лёд, снег, град</option>
+                    <option value="c">В) река, дождь, роса</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">2) Жидкое</div>
+                <select class="match-select" id="q9_2" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) пар, туман</option>
+                    <option value="b">Б) лёд, снег, град</option>
+                    <option value="c">В) река, дождь, роса</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">3) Газообразное</div>
+                <select class="match-select" id="q9_3" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) пар, туман</option>
+                    <option value="b">Б) лёд, снег, град</option>
+                    <option value="c">В) река, дождь, роса</option>
+                </select>
+            </div>
+            <div class="answer-feedback" id="q9-feedback"></div>
+        </div>
+
+        <!-- Вопрос 10: Множественный выбор -->
+        <div class="question-card blue-border" id="q10-card">
+            <span class="question-number">10</span>
+            <span class="question-type orange">Множественный выбор</span>
+            <div class="question-text">Выберите ВСЕ свойства воздуха:</div>
+            <div class="options">
+                <label><input type="checkbox" name="q10" value="a" onchange="updateProgress()"><span>а) прозрачный</span></label>
+                <label><input type="checkbox" name="q10" value="b" onchange="updateProgress()"><span>б) не имеет запаха</span></label>
+                <label><input type="checkbox" name="q10" value="c" onchange="updateProgress()"><span>в) сжимаем и упруг</span></label>
+                <label><input type="checkbox" name="q10" value="d" onchange="updateProgress()"><span>г) имеет постоянную форму</span></label>
+                <label><input type="checkbox" name="q10" value="e" onchange="updateProgress()"><span>д) необходим для дыхания живых организмов</span></label>
+            </div>
+            <div class="answer-feedback" id="q10-feedback"></div>
+        </div>
+
+        <!-- Вопрос 11 -->
+        <div class="question-card blue-border" id="q11-card">
+            <span class="question-number">11</span>
+            <span class="question-type blue">Одиночный выбор</span>
+            <div class="question-text">Как называется процесс перехода воды из жидкого состояния в газообразное?</div>
+            <div class="options">
+                <label><input type="radio" name="q11" value="a" onchange="updateProgress()"><span>а) конденсация</span></label>
+                <label><input type="radio" name="q11" value="b" onchange="updateProgress()"><span>б) испарение</span></label>
+                <label><input type="radio" name="q11" value="c" onchange="updateProgress()"><span>в) замерзание</span></label>
+                <label><input type="radio" name="q11" value="d" onchange="updateProgress()"><span>г) таяние</span></label>
+            </div>
+            <div class="answer-feedback" id="q11-feedback"></div>
+        </div>
+
+        <!-- Вопрос 12 -->
+        <div class="question-card blue-border" id="q12-card">
+            <span class="question-number">12</span>
+            <span class="question-type purple">Продолжить предложение</span>
+            <div class="question-text">Круговорот воды в природе происходит благодаря...</div>
+            <div class="options">
+                <label><input type="radio" name="q12" value="a" onchange="updateProgress()"><span>а) деятельности человека</span></label>
+                <label><input type="radio" name="q12" value="b" onchange="updateProgress()"><span>б) солнечному теплу и силе тяжести</span></label>
+                <label><input type="radio" name="q12" value="c" onchange="updateProgress()"><span>в) ветру и облакам</span></label>
+                <label><input type="radio" name="q12" value="d" onchange="updateProgress()"><span>г) движению Земли вокруг Солнца</span></label>
+            </div>
+            <div class="answer-feedback" id="q12-feedback"></div>
+        </div>
+
+        <!-- Вопрос 13 -->
+        <div class="question-card blue-border" id="q13-card">
+            <span class="question-number">13</span>
+            <span class="question-type blue">Одиночный выбор</span>
+            <div class="question-text">Что такое почва?</div>
+            <div class="options">
+                <label><input type="radio" name="q13" value="a" onchange="updateProgress()"><span>а) слой горных пород</span></label>
+                <label><input type="radio" name="q13" value="b" onchange="updateProgress()"><span>б) верхний плодородный слой земли, где растут растения</span></label>
+                <label><input type="radio" name="q13" value="c" onchange="updateProgress()"><span>в) смесь песка и глины</span></label>
+                <label><input type="radio" name="q13" value="d" onchange="updateProgress()"><span>г) остатки растений и животных</span></label>
+            </div>
+            <div class="answer-feedback" id="q13-feedback"></div>
+        </div>
+
+        <!-- Вопрос 14: Порядок -->
+        <div class="question-card teal-border" id="q14-card">
+            <span class="question-number">14</span>
+            <span class="question-type teal">Расставить по порядку</span>
+            <div class="question-text">Расставьте этапы образования почвы в правильном порядке (используйте стрелки ↑↓):</div>
+            <div id="q14-order">
+                <div class="order-item" data-index="0">
+                    <span class="order-number">1</span>
+                    <span class="order-text">Накопление перегноя от отмерших растений и животных</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q14', 0)">↑</button>
+                        <button onclick="moveDown('q14', 0)">↓</button>
+                    </div>
+                </div>
+                <div class="order-item" data-index="1">
+                    <span class="order-number">2</span>
+                    <span class="order-text">Формирование плодородного слоя почвы</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q14', 1)">↑</button>
+                        <button onclick="moveDown('q14', 1)">↓</button>
+                    </div>
+                </div>
+                <div class="order-item" data-index="2">
+                    <span class="order-number">3</span>
+                    <span class="order-text">Разрушение горных пород под действием солнца, воды, ветра</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q14', 2)">↑</button>
+                        <button onclick="moveDown('q14', 2)">↓</button>
+                    </div>
+                </div>
+                <div class="order-item" data-index="3">
+                    <span class="order-number">4</span>
+                    <span class="order-text">Появление лишайников и мхов</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q14', 3)">↑</button>
+                        <button onclick="moveDown('q14', 3)">↓</button>
+                    </div>
+                </div>
+            </div>
+            <div class="answer-feedback" id="q14-feedback"></div>
+        </div>
+
+        <!-- Вопрос 15: Сопоставление -->
+        <div class="question-card blue-border" id="q15-card">
+            <span class="question-number">15</span>
+            <span class="question-type blue">Сопоставление</span>
+            <div class="question-text">Соотнесите группы растений с их признаками:</div>
+            <div class="match-row">
+                <div class="match-item">1) Водоросли</div>
+                <select class="match-select" id="q15_1" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) не имеют корней, стеблей, листьев, живут в воде</option>
+                    <option value="b">Б) имеют корни, стебли, листья, но не цветут</option>
+                    <option value="c">В) размножаются спорами, любят влагу</option>
+                    <option value="d">Г) имеют цветки и плоды, размножаются семенами</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">2) Мхи</div>
+                <select class="match-select" id="q15_2" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) не имеют корней, стеблей, листьев, живут в воде</option>
+                    <option value="b">Б) имеют корни, стебли, листья, но не цветут</option>
+                    <option value="c">В) размножаются спорами, любят влагу</option>
+                    <option value="d">Г) имеют цветки и плоды, размножаются семенами</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">3) Папоротники</div>
+                <select class="match-select" id="q15_3" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) не имеют корней, стеблей, листьев, живут в воде</option>
+                    <option value="b">Б) имеют корни, стебли, листья, но не цветут</option>
+                    <option value="c">В) размножаются спорами, любят влагу</option>
+                    <option value="d">Г) имеют цветки и плоды, размножаются семенами</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">4) Цветковые</div>
+                <select class="match-select" id="q15_4" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) не имеют корней, стеблей, листьев, живут в воде</option>
+                    <option value="b">Б) имеют корни, стебли, листья, но не цветут</option>
+                    <option value="c">В) размножаются спорами, любят влагу</option>
+                    <option value="d">Г) имеют цветки и плоды, размножаются семенами</option>
+                </select>
+            </div>
+            <div class="answer-feedback" id="q15-feedback"></div>
+        </div>
+
+        <!-- Вопрос 16 -->
+        <div class="question-card blue-border" id="q16-card">
+            <span class="question-number">16</span>
+            <span class="question-type blue">Одиночный выбор</span>
+            <div class="question-text">Что растения поглощают из воздуха для питания?</div>
+            <div class="options">
+                <label><input type="radio" name="q16" value="a" onchange="updateProgress()"><span>а) кислород</span></label>
+                <label><input type="radio" name="q16" value="b" onchange="updateProgress()"><span>б) азот</span></label>
+                <label><input type="radio" name="q16" value="c" onchange="updateProgress()"><span>в) углекислый газ</span></label>
+                <label><input type="radio" name="q16" value="d" onchange="updateProgress()"><span>г) водород</span></label>
+            </div>
+            <div class="answer-feedback" id="q16-feedback"></div>
+        </div>
+
+        <!-- Вопрос 17: Множественный выбор -->
+        <div class="question-card blue-border" id="q17-card">
+            <span class="question-number">17</span>
+            <span class="question-type orange">Множественный выбор</span>
+            <div class="question-text">Выберите ВСЕ условия, необходимые для прорастания семян:</div>
+            <div class="options">
+                <label><input type="checkbox" name="q17" value="a" onchange="updateProgress()"><span>а) вода</span></label>
+                <label><input type="checkbox" name="q17" value="b" onchange="updateProgress()"><span>б) тепло</span></label>
+                <label><input type="checkbox" name="q17" value="c" onchange="updateProgress()"><span>в) свет</span></label>
+                <label><input type="checkbox" name="q17" value="d" onchange="updateProgress()"><span>г) воздух</span></label>
+                <label><input type="checkbox" name="q17" value="e" onchange="updateProgress()"><span>д) почва</span></label>
+            </div>
+            <div class="answer-feedback" id="q17-feedback"></div>
+        </div>
+
+        <!-- Вопрос 18 -->
+        <div class="question-card blue-border" id="q18-card">
+            <span class="question-number">18</span>
+            <span class="question-type blue">Одиночный выбор</span>
+            <div class="question-text">Какой орган растения отвечает за поглощение воды и минеральных веществ из почвы?</div>
+            <div class="options">
+                <label><input type="radio" name="q18" value="a" onchange="updateProgress()"><span>а) лист</span></label>
+                <label><input type="radio" name="q18" value="b" onchange="updateProgress()"><span>б) стебель</span></label>
+                <label><input type="radio" name="q18" value="c" onchange="updateProgress()"><span>в) корень</span></label>
+                <label><input type="radio" name="q18" value="d" onchange="updateProgress()"><span>г) цветок</span></label>
+            </div>
+            <div class="answer-feedback" id="q18-feedback"></div>
+        </div>
+
+        <!-- Вопрос 19 -->
+        <div class="question-card purple-border" id="q19-card">
+            <span class="question-number">19</span>
+            <span class="question-type purple">Продолжить предложение</span>
+            <div class="question-text">Растения называют «лёгкими планеты», потому что они...</div>
+            <div class="options">
+                <label><input type="radio" name="q19" value="a" onchange="updateProgress()"><span>а) быстро растут</span></label>
+                <label><input type="radio" name="q19" value="b" onchange="updateProgress()"><span>б) поглощают углекислый газ и выделяют кислород</span></label>
+                <label><input type="radio" name="q19" value="c" onchange="updateProgress()"><span>в) имеют зелёный цвет</span></label>
+                <label><input type="radio" name="q19" value="d" onchange="updateProgress()"><span>г) живут очень долго</span></label>
+            </div>
+            <div class="answer-feedback" id="q19-feedback"></div>
+        </div>
+
+        <!-- Вопрос 20: Сопоставление -->
+        <div class="question-card blue-border" id="q20-card">
+            <span class="question-number">20</span>
+            <span class="question-type blue">Сопоставление</span>
+            <div class="question-text">Соотнесите грибы с их характеристиками:</div>
+            <div class="match-row">
+                <div class="match-item">1) Белый гриб</div>
+                <select class="match-select" id="q20_1" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) съедобный, растёт в хвойных и смешанных лесах</option>
+                    <option value="b">Б) ядовитый, с красной шляпкой в белых пятнышках</option>
+                    <option value="c">В) съедобный, растёт под берёзами</option>
+                    <option value="d">Г) смертельно ядовитый, похож на шампиньон</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">2) Мухомор</div>
+                <select class="match-select" id="q20_2" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) съедобный, растёт в хвойных и смешанных лесах</option>
+                    <option value="b">Б) ядовитый, с красной шляпкой в белых пятнышках</option>
+                    <option value="c">В) съедобный, растёт под берёзами</option>
+                    <option value="d">Г) смертельно ядовитый, похож на шампиньон</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">3) Подберёзовик</div>
+                <select class="match-select" id="q20_3" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) съедобный, растёт в хвойных и смешанных лесах</option>
+                    <option value="b">Б) ядовитый, с красной шляпкой в белых пятнышках</option>
+                    <option value="c">В) съедобный, растёт под берёзами</option>
+                    <option value="d">Г) смертельно ядовитый, похож на шампиньон</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">4) Бледная поганка</div>
+                <select class="match-select" id="q20_4" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) съедобный, растёт в хвойных и смешанных лесах</option>
+                    <option value="b">Б) ядовитый, с красной шляпкой в белых пятнышках</option>
+                    <option value="c">В) съедобный, растёт под берёзами</option>
+                    <option value="d">Г) смертельно ядовитый, похож на шампиньон</option>
+                </select>
+            </div>
+            <div class="answer-feedback" id="q20-feedback"></div>
+        </div>
+
+        <!-- Вопрос 21 -->
+        <div class="question-card blue-border" id="q21-card">
+            <span class="question-number">21</span>
+            <span class="question-type blue">Одиночный выбор</span>
+            <div class="question-text">К какой группе животных относится лягушка?</div>
+            <div class="options">
+                <label><input type="radio" name="q21" value="a" onchange="updateProgress()"><span>а) рыбы</span></label>
+                <label><input type="radio" name="q21" value="b" onchange="updateProgress()"><span>б) земноводные</span></label>
+                <label><input type="radio" name="q21" value="c" onchange="updateProgress()"><span>в) пресмыкающиеся</span></label>
+                <label><input type="radio" name="q21" value="d" onchange="updateProgress()"><span>г) млекопитающие</span></label>
+            </div>
+            <div class="answer-feedback" id="q21-feedback"></div>
+        </div>
+
+        <!-- Вопрос 22: Множественный выбор -->
+        <div class="question-card blue-border" id="q22-card">
+            <span class="question-number">22</span>
+            <span class="question-type orange">Множественный выбор</span>
+            <div class="question-text">Выберите ВСЕ признаки млекопитающих (зверей):</div>
+            <div class="options">
+                <label><input type="checkbox" name="q22" value="a" onchange="updateProgress()"><span>а) тело покрыто шерстью</span></label>
+                <label><input type="checkbox" name="q22" value="b" onchange="updateProgress()"><span>б) детёнышей выкармливают молоком</span></label>
+                <label><input type="checkbox" name="q22" value="c" onchange="updateProgress()"><span>в) рождают живых детёнышей (большинство)</span></label>
+                <label><input type="checkbox" name="q22" value="d" onchange="updateProgress()"><span>г) откладывают яйца</span></label>
+                <label><input type="checkbox" name="q22" value="e" onchange="updateProgress()"><span>д) имеют развитый мозг</span></label>
+            </div>
+            <div class="answer-feedback" id="q22-feedback"></div>
+        </div>
+
+        <!-- Вопрос 23: Порядок -->
+        <div class="question-card teal-border" id="q23-card">
+            <span class="question-number">23</span>
+            <span class="question-type teal">Расставить по порядку</span>
+            <div class="question-text">Расставьте стадии развития бабочки в правильном порядке (используйте стрелки ↑↓):</div>
+            <div id="q23-order">
+                <div class="order-item" data-index="0">
+                    <span class="order-number">1</span>
+                    <span class="order-text">Куколка</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q23', 0)">↑</button>
+                        <button onclick="moveDown('q23', 0)">↓</button>
+                    </div>
+                </div>
+                <div class="order-item" data-index="1">
+                    <span class="order-number">2</span>
+                    <span class="order-text">Взрослое насекомое (имаго)</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q23', 1)">↑</button>
+                        <button onclick="moveDown('q23', 1)">↓</button>
+                    </div>
+                </div>
+                <div class="order-item" data-index="2">
+                    <span class="order-number">3</span>
+                    <span class="order-text">Яйцо</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q23', 2)">↑</button>
+                        <button onclick="moveDown('q23', 2)">↓</button>
+                    </div>
+                </div>
+                <div class="order-item" data-index="3">
+                    <span class="order-number">4</span>
+                    <span class="order-text">Личинка (гусеница)</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q23', 3)">↑</button>
+                        <button onclick="moveDown('q23', 3)">↓</button>
+                    </div>
+                </div>
+            </div>
+            <div class="answer-feedback" id="q23-feedback"></div>
+        </div>
+
+        <!-- Вопрос 24 -->
+        <div class="question-card blue-border" id="q24-card">
+            <span class="question-number">24</span>
+            <span class="question-type blue">Одиночный выбор</span>
+            <div class="question-text">Что такое цепь питания?</div>
+            <div class="options">
+                <label><input type="radio" name="q24" value="a" onchange="updateProgress()"><span>а) последовательность, в которой организмы поедают друг друга</span></label>
+                <label><input type="radio" name="q24" value="b" onchange="updateProgress()"><span>б) группа животных, живущих вместе</span></label>
+                <label><input type="radio" name="q24" value="c" onchange="updateProgress()"><span>в) способ передвижения хищников</span></label>
+                <label><input type="radio" name="q24" value="d" onchange="updateProgress()"><span>г) система защиты растений от вредителей</span></label>
+            </div>
+            <div class="answer-feedback" id="q24-feedback"></div>
+        </div>
+
+        <!-- Вопрос 25 -->
+        <div class="question-card purple-border" id="q25-card">
+            <span class="question-number">25</span>
+            <span class="question-type purple">Продолжить предложение</span>
+            <div class="question-text">Животных, которые питаются только растениями, называют...</div>
+            <div class="options">
+                <label><input type="radio" name="q25" value="a" onchange="updateProgress()"><span>а) хищниками</span></label>
+                <label><input type="radio" name="q25" value="b" onchange="updateProgress()"><span>б) всеядными</span></label>
+                <label><input type="radio" name="q25" value="c" onchange="updateProgress()"><span>в) растительноядными</span></label>
+                <label><input type="radio" name="q25" value="d" onchange="updateProgress()"><span>г) паразитами</span></label>
+            </div>
+            <div class="answer-feedback" id="q25-feedback"></div>
+        </div>
+
+        <!-- Раздел 3 -->
+        <div class="section-title orange">❤️ Раздел 3: Мы и наше здоровье</div>
+
+        <!-- Вопрос 26 -->
+        <div class="question-card orange-border" id="q26-card">
+            <span class="question-number">26</span>
+            <span class="question-type orange">Одиночный выбор</span>
+            <div class="question-text">Какая система органов управляет работой всего организма?</div>
+            <div class="options">
+                <label><input type="radio" name="q26" value="a" onchange="updateProgress()"><span>а) пищеварительная</span></label>
+                <label><input type="radio" name="q26" value="b" onchange="updateProgress()"><span>б) нервная</span></label>
+                <label><input type="radio" name="q26" value="c" onchange="updateProgress()"><span>в) дыхательная</span></label>
+                <label><input type="radio" name="q26" value="d" onchange="updateProgress()"><span>г) кровеносная</span></label>
+            </div>
+            <div class="answer-feedback" id="q26-feedback"></div>
+        </div>
+
+        <!-- Вопрос 27: Сопоставление -->
+        <div class="question-card orange-border" id="q27-card">
+            <span class="question-number">27</span>
+            <span class="question-type blue">Сопоставление</span>
+            <div class="question-text">Соотнесите орган чувств с воспринимаемой информацией:</div>
+            <div class="match-row">
+                <div class="match-item">1) Глаза</div>
+                <select class="match-select" id="q27_1" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) свет, цвет, форма предметов</option>
+                    <option value="b">Б) звуки, речь, музыка</option>
+                    <option value="c">В) запахи</option>
+                    <option value="d">Г) вкус пищи</option>
+                    <option value="e">Д) тепло, холод, прикосновение</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">2) Уши</div>
+                <select class="match-select" id="q27_2" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) свет, цвет, форма предметов</option>
+                    <option value="b">Б) звуки, речь, музыка</option>
+                    <option value="c">В) запахи</option>
+                    <option value="d">Г) вкус пищи</option>
+                    <option value="e">Д) тепло, холод, прикосновение</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">3) Нос</div>
+                <select class="match-select" id="q27_3" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) свет, цвет, форма предметов</option>
+                    <option value="b">Б) звуки, речь, музыка</option>
+                    <option value="c">В) запахи</option>
+                    <option value="d">Г) вкус пищи</option>
+                    <option value="e">Д) тепло, холод, прикосновение</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">4) Язык</div>
+                <select class="match-select" id="q27_4" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) свет, цвет, форма предметов</option>
+                    <option value="b">Б) звуки, речь, музыка</option>
+                    <option value="c">В) запахи</option>
+                    <option value="d">Г) вкус пищи</option>
+                    <option value="e">Д) тепло, холод, прикосновение</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">5) Кожа</div>
+                <select class="match-select" id="q27_5" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) свет, цвет, форма предметов</option>
+                    <option value="b">Б) звуки, речь, музыка</option>
+                    <option value="c">В) запахи</option>
+                    <option value="d">Г) вкус пищи</option>
+                    <option value="e">Д) тепло, холод, прикосновение</option>
+                </select>
+            </div>
+            <div class="answer-feedback" id="q27-feedback"></div>
+        </div>
+
+        <!-- Вопрос 28: Множественный выбор -->
+        <div class="question-card orange-border" id="q28-card">
+            <span class="question-number">28</span>
+            <span class="question-type orange">Множественный выбор</span>
+            <div class="question-text">Выберите ВСЕ правила гигиены для сохранения здоровья:</div>
+            <div class="options">
+                <label><input type="checkbox" name="q28" value="a" onchange="updateProgress()"><span>а) мыть руки перед едой</span></label>
+                <label><input type="checkbox" name="q28" value="b" onchange="updateProgress()"><span>б) чистить зубы два раза в день</span></label>
+                <label><input type="checkbox" name="q28" value="c" onchange="updateProgress()"><span>в) регулярно проветривать помещение</span></label>
+                <label><input type="checkbox" name="q28" value="d" onchange="updateProgress()"><span>г) есть много сладкого</span></label>
+                <label><input type="checkbox" name="q28" value="e" onchange="updateProgress()"><span>д) заниматься физкультурой</span></label>
+            </div>
+            <div class="answer-feedback" id="q28-feedback"></div>
+        </div>
+
+        <!-- Вопрос 29 -->
+        <div class="question-card orange-border" id="q29-card">
+            <span class="question-number">29</span>
+            <span class="question-type orange">Одиночный выбор</span>
+            <div class="question-text">Какая система органов доставляет кислород ко всем клеткам тела?</div>
+            <div class="options">
+                <label><input type="radio" name="q29" value="a" onchange="updateProgress()"><span>а) пищеварительная</span></label>
+                <label><input type="radio" name="q29" value="b" onchange="updateProgress()"><span>б) дыхательная</span></label>
+                <label><input type="radio" name="q29" value="c" onchange="updateProgress()"><span>в) кровеносная</span></label>
+                <label><input type="radio" name="q29" value="d" onchange="updateProgress()"><span>г) опорно-двигательная</span></label>
+            </div>
+            <div class="answer-feedback" id="q29-feedback"></div>
+        </div>
+
+        <!-- Вопрос 30 -->
+        <div class="question-card purple-border" id="q30-card">
+            <span class="question-number">30</span>
+            <span class="question-type purple">Продолжить предложение</span>
+            <div class="question-text">Закаливание — это...</div>
+            <div class="options">
+                <label><input type="radio" name="q30" value="a" onchange="updateProgress()"><span>а) приём витаминов</span></label>
+                <label><input type="radio" name="q30" value="b" onchange="updateProgress()"><span>б) укрепление организма с помощью воздуха, воды и солнца</span></label>
+                <label><input type="radio" name="q30" value="c" onchange="updateProgress()"><span>в) занятие спортом только летом</span></label>
+                <label><input type="radio" name="q30" value="d" onchange="updateProgress()"><span>г) лечение болезней</span></label>
+            </div>
+            <div class="answer-feedback" id="q30-feedback"></div>
+        </div>
+
+        <!-- Вопрос 31 -->
+        <div class="question-card orange-border" id="q31-card">
+            <span class="question-number">31</span>
+            <span class="question-type orange">Одиночный выбор</span>
+            <div class="question-text">Что из перечисленного НЕ относится к питательным веществам?</div>
+            <div class="options">
+                <label><input type="radio" name="q31" value="a" onchange="updateProgress()"><span>а) белки</span></label>
+                <label><input type="radio" name="q31" value="b" onchange="updateProgress()"><span>б) жиры</span></label>
+                <label><input type="radio" name="q31" value="c" onchange="updateProgress()"><span>в) углеводы</span></label>
+                <label><input type="radio" name="q31" value="d" onchange="updateProgress()"><span>г) вода</span></label>
+            </div>
+            <div class="answer-feedback" id="q31-feedback"></div>
+        </div>
+
+        <!-- Вопрос 32: Порядок -->
+        <div class="question-card teal-border" id="q32-card">
+            <span class="question-number">32</span>
+            <span class="question-type teal">Расставить по порядку</span>
+            <div class="question-text">Расставьте органы пищеварительной системы в порядке прохождения пищи (используйте стрелки ↑↓):</div>
+            <div id="q32-order">
+                <div class="order-item" data-index="0">
+                    <span class="order-number">1</span>
+                    <span class="order-text">Кишечник</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q32', 0)">↑</button>
+                        <button onclick="moveDown('q32', 0)">↓</button>
+                    </div>
+                </div>
+                <div class="order-item" data-index="1">
+                    <span class="order-number">2</span>
+                    <span class="order-text">Желудок</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q32', 1)">↑</button>
+                        <button onclick="moveDown('q32', 1)">↓</button>
+                    </div>
+                </div>
+                <div class="order-item" data-index="2">
+                    <span class="order-number">3</span>
+                    <span class="order-text">Рот</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q32', 2)">↑</button>
+                        <button onclick="moveDown('q32', 2)">↓</button>
+                    </div>
+                </div>
+                <div class="order-item" data-index="3">
+                    <span class="order-number">4</span>
+                    <span class="order-text">Пищевод</span>
+                    <div class="order-arrows">
+                        <button onclick="moveUp('q32', 3)">↑</button>
+                        <button onclick="moveDown('q32', 3)">↓</button>
+                    </div>
+                </div>
+            </div>
+            <div class="answer-feedback" id="q32-feedback"></div>
+        </div>
+
+        <!-- Раздел 4 -->
+        <div class="section-title purple">🛡️ Раздел 4: Наша безопасность</div>
+
+        <!-- Вопрос 33 -->
+        <div class="question-card purple-border" id="q33-card">
+            <span class="question-number">33</span>
+            <span class="question-type purple">Одиночный выбор</span>
+            <div class="question-text">Что нужно сделать первым при возгорании в квартире?</div>
+            <div class="options">
+                <label><input type="radio" name="q33" value="a" onchange="updateProgress()"><span>а) спрятаться в шкаф</span></label>
+                <label><input type="radio" name="q33" value="b" onchange="updateProgress()"><span>б) открыть все окна</span></label>
+                <label><input type="radio" name="q33" value="c" onchange="updateProgress()"><span>в) позвонить по телефону 101 или 112 и сообщить о пожаре</span></label>
+                <label><input type="radio" name="q33" value="d" onchange="updateProgress()"><span>г) пытаться потушить огонь водой</span></label>
+            </div>
+            <div class="answer-feedback" id="q33-feedback"></div>
+        </div>
+
+        <!-- Вопрос 34: Множественный выбор -->
+        <div class="question-card purple-border" id="q34-card">
+            <span class="question-number">34</span>
+            <span class="question-type orange">Множественный выбор</span>
+            <div class="question-text">Выберите ВСЕ правила безопасного поведения пешехода:</div>
+            <div class="options">
+                <label><input type="checkbox" name="q34" value="a" onchange="updateProgress()"><span>а) переходить дорогу только на зелёный сигнал светофора</span></label>
+                <label><input type="checkbox" name="q34" value="b" onchange="updateProgress()"><span>б) смотреть по сторонам перед переходом</span></label>
+                <label><input type="checkbox" name="q34" value="c" onchange="updateProgress()"><span>в) перебегать дорогу в неположенном месте</span></label>
+                <label><input type="checkbox" name="q34" value="d" onchange="updateProgress()"><span>г) не отвлекаться на телефон при переходе</span></label>
+                <label><input type="checkbox" name="q34" value="e" onchange="updateProgress()"><span>д) идти по тротуару, а не по проезжей части</span></label>
+            </div>
+            <div class="answer-feedback" id="q34-feedback"></div>
+        </div>
+
+        <!-- Вопрос 35: Сопоставление -->
+        <div class="question-card purple-border" id="q35-card">
+            <span class="question-number">35</span>
+            <span class="question-type blue">Сопоставление</span>
+            <div class="question-text">Соотнесите дорожные знаки с их значением:</div>
+            <div class="match-row">
+                <div class="match-item">1) Круглый с красной каймой</div>
+                <select class="match-select" id="q35_1" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) запрещающий</option>
+                    <option value="b">Б) предупреждающий</option>
+                    <option value="c">В) предписывающий или информационный</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">2) Треугольный с красной каймой</div>
+                <select class="match-select" id="q35_2" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) запрещающий</option>
+                    <option value="b">Б) предупреждающий</option>
+                    <option value="c">В) предписывающий или информационный</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">3) Синий круглый или квадратный</div>
+                <select class="match-select" id="q35_3" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) запрещающий</option>
+                    <option value="b">Б) предупреждающий</option>
+                    <option value="c">В) предписывающий или информационный</option>
+                </select>
+            </div>
+            <div class="answer-feedback" id="q35-feedback"></div>
+        </div>
+
+        <!-- Вопрос 36 -->
+        <div class="question-card purple-border" id="q36-card">
+            <span class="question-number">36</span>
+            <span class="question-type purple">Продолжить предложение</span>
+            <div class="question-text">При грозе НЕЛЬЗЯ прятаться...</div>
+            <div class="options">
+                <label><input type="radio" name="q36" value="a" onchange="updateProgress()"><span>а) в здании с громоотводом</span></label>
+                <label><input type="radio" name="q36" value="b" onchange="updateProgress()"><span>б) под отдельно стоящим высоким деревом</span></label>
+                <label><input type="radio" name="q36" value="c" onchange="updateProgress()"><span>в) в автомобиле</span></label>
+                <label><input type="radio" name="q36" value="d" onchange="updateProgress()"><span>г) в низине</span></label>
+            </div>
+            <div class="answer-feedback" id="q36-feedback"></div>
+        </div>
+
+        <!-- Раздел 5 -->
+        <div class="section-title teal">🏭 Раздел 5: Чему учит экономика</div>
+
+        <!-- Вопрос 37 -->
+        <div class="question-card teal-border" id="q37-card">
+            <span class="question-number">37</span>
+            <span class="question-type teal">Одиночный выбор</span>
+            <div class="question-text">Что такое природные богатства?</div>
+            <div class="options">
+                <label><input type="radio" name="q37" value="a" onchange="updateProgress()"><span>а) деньги в банке</span></label>
+                <label><input type="radio" name="q37" value="b" onchange="updateProgress()"><span>б) полезные ископаемые, леса, воды, почвы, данные природой</span></label>
+                <label><input type="radio" name="q37" value="c" onchange="updateProgress()"><span>в) здания и заводы</span></label>
+                <label><input type="radio" name="q37" value="d" onchange="updateProgress()"><span>г) знания людей</span></label>
+            </div>
+            <div class="answer-feedback" id="q37-feedback"></div>
+        </div>
+
+        <!-- Вопрос 38: Множественный выбор -->
+        <div class="question-card teal-border" id="q38-card">
+            <span class="question-number">38</span>
+            <span class="question-type orange">Множественный выбор</span>
+            <div class="question-text">Выберите ВСЕ отрасли сельского хозяйства:</div>
+            <div class="options">
+                <label><input type="checkbox" name="q38" value="a" onchange="updateProgress()"><span>а) растениеводство</span></label>
+                <label><input type="checkbox" name="q38" value="b" onchange="updateProgress()"><span>б) животноводство</span></label>
+                <label><input type="checkbox" name="q38" value="c" onchange="updateProgress()"><span>в) металлургия</span></label>
+                <label><input type="checkbox" name="q38" value="d" onchange="updateProgress()"><span>г) овощеводство</span></label>
+                <label><input type="checkbox" name="q38" value="e" onchange="updateProgress()"><span>д) пчеловодство</span></label>
+            </div>
+            <div class="answer-feedback" id="q38-feedback"></div>
+        </div>
+
+        <!-- Вопрос 39: Сопоставление -->
+        <div class="question-card teal-border" id="q39-card">
+            <span class="question-number">39</span>
+            <span class="question-type blue">Сопоставление</span>
+            <div class="question-text">Соотнесите понятия с определениями:</div>
+            <div class="match-row">
+                <div class="match-item">1) Товар</div>
+                <select class="match-select" id="q39_1" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) то, что можно купить и продать</option>
+                    <option value="b">Б) работа, которую выполняют для людей</option>
+                    <option value="c">В) план доходов и расходов</option>
+                    <option value="d">Г) обязательный платёж в государственный бюджет</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">2) Услуга</div>
+                <select class="match-select" id="q39_2" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) то, что можно купить и продать</option>
+                    <option value="b">Б) работа, которую выполняют для людей</option>
+                    <option value="c">В) план доходов и расходов</option>
+                    <option value="d">Г) обязательный платёж в государственный бюджет</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">3) Бюджет</div>
+                <select class="match-select" id="q39_3" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) то, что можно купить и продать</option>
+                    <option value="b">Б) работа, которую выполняют для людей</option>
+                    <option value="c">В) план доходов и расходов</option>
+                    <option value="d">Г) обязательный платёж в государственный бюджет</option>
+                </select>
+            </div>
+            <div class="match-row">
+                <div class="match-item">4) Налог</div>
+                <select class="match-select" id="q39_4" onchange="updateProgress()">
+                    <option value="">— выберите —</option>
+                    <option value="a">А) то, что можно купить и продать</option>
+                    <option value="b">Б) работа, которую выполняют для людей</option>
+                    <option value="c">В) план доходов и расходов</option>
+                    <option value="d">Г) обязательный платёж в государственный бюджет</option>
+                </select>
+            </div>
+            <div class="answer-feedback" id="q39-feedback"></div>
+        </div>
+
+        <!-- Вопрос 40 -->
+        <div class="question-card teal-border" id="q40-card">
+            <span class="question-number">40</span>
+            <span class="question-type teal">Продолжить предложение</span>
+            <div class="question-text">Экологическая безопасность — это...</div>
+            <div class="options">
+                <label><input type="radio" name="q40" value="a" onchange="updateProgress()"><span>а) защита от преступников</span></label>
+                <label><input type="radio" name="q40" value="b" onchange="updateProgress()"><span>б) защита людей от вредного воздействия загрязнённой окружающей среды</span></label>
+                <label><input type="radio" name="q40" value="c" onchange="updateProgress()"><span>в) экономия денег в семье</span></label>
+                <label><input type="radio" name="q40" value="d" onchange="updateProgress()"><span>г) соблюдение правил дорожного движения</span></label>
+            </div>
+            <div class="answer-feedback" id="q40-feedback"></div>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="btn-container">
+            <button class="btn btn-check" onclick="checkTest()">✅ Проверить тест</button>
+            <button class="btn btn-retry" onclick="retryTest()">🔄 Пройти заново</button>
+        </div>
+
+        <!-- Результат -->
+        <div class="result-container" id="resultContainer">
+            <div class="result-emoji" id="resultEmoji"></div>
+            <div class="result-grade" id="resultGrade"></div>
+            <div class="result-score" id="resultScore"></div>
+            <div class="result-bar">
+                <div class="result-bar-fill" id="resultBarFill"></div>
+            </div>
+            <p style="margin-top: 15px; color: #777; font-size: 0.95em;">Прокрути страницу вверх, чтобы увидеть правильные ответы.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Таймер -->
+<div class="timer" id="timer" style="display: none;">
+    <span class="timer-icon">⏱️</span>
+    <span id="timerText">00:00</span>
+</div>
+
+<script>
+    // Ответы
+    const answers = {
+        q1: 'b',
+        q2: 'c',
+        q3: { q3_1: 'b', q3_2: 'c', q3_3: 'd', q3_4: 'a' },
+        q4: ['a', 'b', 'd', 'e'],
+        q5: 'b',
+        q6: ['Восприятие информации органами чувств', 'Запоминание (память)', 'Обдумывание (мышление)', 'Представление нового (воображение)'],
+        q7: 'b',
+        q8: 'b',
+        q9: { q9_1: 'b', q9_2: 'c', q9_3: 'a' },
+        q10: ['a', 'b', 'c', 'e'],
+        q11: 'b',
+        q12: 'b',
+        q13: 'b',
+        q14: ['Разрушение горных пород под действием солнца, воды, ветра', 'Появление лишайников и мхов', 'Накопление перегноя от отмерших растений и животных', 'Формирование плодородного слоя почвы'],
+        q15: { q15_1: 'a', q15_2: 'b', q15_3: 'c', q15_4: 'd' },
+        q16: 'c',
+        q17: ['a', 'b', 'd'],
+        q18: 'c',
+        q19: 'b',
+        q20: { q20_1: 'a', q20_2: 'b', q20_3: 'c', q20_4: 'd' },
+        q21: 'b',
+        q22: ['a', 'b', 'c', 'e'],
+        q23: ['Яйцо', 'Личинка (гусеница)', 'Куколка', 'Взрослое насекомое (имаго)'],
+        q24: 'a',
+        q25: 'c',
+        q26: 'b',
+        q27: { q27_1: 'a', q27_2: 'b', q27_3: 'c', q27_4: 'd', q27_5: 'e' },
+        q28: ['a', 'b', 'c', 'e'],
+        q29: 'c',
+        q30: 'b',
+        q31: 'd',
+        q32: ['Рот', 'Пищевод', 'Желудок', 'Кишечник'],
+        q33: 'c',
+        q34: ['a', 'b', 'd', 'e'],
+        q35: { q35_1: 'a', q35_2: 'b', q35_3: 'c' },
+        q36: 'b',
+        q37: 'b',
+        q38: ['a', 'b', 'd', 'e'],
+        q39: { q39_1: 'a', q39_2: 'b', q39_3: 'c', q39_4: 'd' },
+        q40: 'b'
+    };
+
+    let answeredCount = 0;
+    let timerInterval;
+    let seconds = 0;
+
+    function startTest() {
+        document.getElementById('startScreen').classList.add('hidden');
+        document.getElementById('testContainer').classList.remove('hidden');
+        document.getElementById('timer').style.display = 'flex';
+        startTimer();
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            seconds++;
+            const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const secs = (seconds % 60).toString().padStart(2, '0');
+            document.getElementById('timerText').textContent = `${mins}:${secs}`;
+        }, 1000);
+    }
+
+    function updateProgress() {
+        let count = 0;
+        // Одиночный выбор (radio)
+        for (let i = 1; i <= 40; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"][type="radio"]`);
+            if (radios.length > 0) {
+                if (Array.from(radios).some(r => r.checked)) count++;
+            }
+        }
+        // Множественный выбор
+        [4, 10, 17, 22, 28, 34, 38].forEach(q => {
+            const checkboxes = document.querySelectorAll(`input[name="q${q}"][type="checkbox"]`);
+            if (Array.from(checkboxes).some(c => c.checked)) count++;
+        });
+        // Сопоставление
+        const matchQuestions = [3, 9, 15, 20, 27, 35, 39];
+        matchQuestions.forEach(q => {
+            const selects = document.querySelectorAll(`[id^="q${q}_"]`);
+            let allSelected = true;
+            selects.forEach(s => { if (s.value === '') allSelected = false; });
+            if (allSelected) count++;
+        });
+        // Порядок (всегда считается отвеченным при загрузке)
+        [6, 14, 23, 32].forEach(() => count++);
+
+        answeredCount = count;
+        const pct = Math.round((answeredCount / 40) * 100);
+        document.getElementById('progressBar').style.width = pct + '%';
+        document.getElementById('progressText').textContent = answeredCount;
+    }
+
+    // Функции для порядка
+    function moveUp(qId, index) {
+        const container = document.getElementById(qId + '-order');
+        const items = container.querySelectorAll('.order-item');
+        if (index > 0) {
+            const current = items[index];
+            const prev = items[index - 1];
+            container.insertBefore(current, prev);
+            renumberOrder(qId);
+        }
+    }
+
+    function moveDown(qId, index) {
+        const container = document.getElementById(qId + '-order');
+        const items = container.querySelectorAll('.order-item');
+        if (index < items.length - 1) {
+            const current = items[index];
+            const next = items[index + 1];
+            container.insertBefore(next, current);
+            renumberOrder(qId);
+        }
+    }
+
+    function renumberOrder(qId) {
+        const container = document.getElementById(qId + '-order');
+        const items = container.querySelectorAll('.order-item');
+        items.forEach((item, i) => {
+            item.querySelector('.order-number').textContent = i + 1;
+            item.setAttribute('data-index', i);
+            item.querySelector('.order-arrows button:first-child').onclick = function() { moveUp(qId, i); };
+            item.querySelector('.order-arrows button:last-child').onclick = function() { moveDown(qId, i); };
+        });
+    }
+
+    function getOrderTexts(qId) {
+        const container = document.getElementById(qId + '-order');
+        const items = container.querySelectorAll('.order-item');
+        return Array.from(items).map(item => item.querySelector('.order-text').textContent);
+    }
+
+    function checkTest() {
+        let score = 0;
+        const total = 40;
+
+        // Одиночный выбор
+        const singleQuestions = [1, 2, 5, 7, 8, 11, 12, 13, 16, 18, 19, 21, 24, 25, 26, 29, 30, 31, 33, 36, 37, 40];
+        singleQuestions.forEach(q => {
+            const selected = document.querySelector(`input[name="q${q}"]:checked`);
+            const card = document.getElementById(`q${q}-card`);
+            const feedback = document.getElementById(`q${q}-feedback`);
+
+            if (selected && selected.value === answers[`q${q}`]) {
+                score++;
+                feedback.className = 'answer-feedback show correct-fb';
+                feedback.textContent = '✅ Правильно!';
+                card.classList.add('correct');
+            } else {
+                feedback.className = 'answer-feedback show incorrect-fb';
+                feedback.textContent = `❌ Неверно. Правильный ответ: ${getCorrectLabelSingle(q)}`;
+                card.classList.add('incorrect');
+            }
+            disableInputs(card);
+        });
+
+        // Множественный выбор
+        const multiQuestions = [4, 10, 17, 22, 28, 34, 38];
+        multiQuestions.forEach(q => {
+            const checkboxes = document.querySelectorAll(`input[name="q${q}"]`);
+            const selected = Array.from(checkboxes).filter(c => c.checked).map(c => c.value);
+            const correct = answers[`q${q}`];
+            const card = document.getElementById(`q${q}-card`);
+            const feedback = document.getElementById(`q${q}-feedback`);
+
+            const isCorrect = selected.length === correct.length && selected.every(v => correct.includes(v));
+            if (isCorrect) {
+                score++;
+                feedback.className = 'answer-feedback show correct-fb';
+                feedback.textContent = '✅ Правильно!';
+                card.classList.add('correct');
+            } else {
+                feedback.className = 'answer-feedback show incorrect-fb';
+                const labels = correct.map(v => getCheckboxLabel(q, v)).join(', ');
+                feedback.textContent = `❌ Неверно. Правильные ответы: ${labels}`;
+                card.classList.add('incorrect');
+            }
+            disableInputs(card);
+        });
+
+        // Сопоставление
+        const matchQuestions = [
+            { q: 3, ids: ['q3_1', 'q3_2', 'q3_3', 'q3_4'] },
+            { q: 9, ids: ['q9_1', 'q9_2', 'q9_3'] },
+            { q: 15, ids: ['q15_1', 'q15_2', 'q15_3', 'q15_4'] },
+            { q: 20, ids: ['q20_1', 'q20_2', 'q20_3', 'q20_4'] },
+            { q: 27, ids: ['q27_1', 'q27_2', 'q27_3', 'q27_4', 'q27_5'] },
+            { q: 35, ids: ['q35_1', 'q35_2', 'q35_3'] },
+            { q: 39, ids: ['q39_1', 'q39_2', 'q39_3', 'q39_4'] }
+        ];
+        matchQuestions.forEach(({ q, ids }) => {
+            const card = document.getElementById(`q${q}-card`);
+            const feedback = document.getElementById(`q${q}-feedback`);
+            let allCorrect = true;
+            ids.forEach(id => {
+                const select = document.getElementById(id);
+                const correctAnswer = answers[`q${q}`][id];
+                select.disabled = true;
+                if (select.value === correctAnswer) {
+                    select.style.borderColor = '#4caf50';
+                    select.style.background = '#e8f5e9';
+                } else {
+                    select.style.borderColor = '#ef5350';
+                    select.style.background = '#ffebee';
+                    allCorrect = false;
+                }
+            });
+            if (allCorrect) {
+                score++;
+                feedback.className = 'answer-feedback show correct-fb';
+                feedback.textContent = '✅ Правильно!';
+                card.classList.add('correct');
+            } else {
+                feedback.className = 'answer-feedback show incorrect-fb';
+                feedback.textContent = '❌ Есть ошибки. Правильные ответы выделены зелёным.';
+                card.classList.add('incorrect');
+            }
+        });
+
+        // Порядок
+        const orderQuestions = [6, 14, 23, 32];
+        orderQuestions.forEach(q => {
+            const userOrder = getOrderTexts(`q${q}`);
+            const correctOrder = answers[`q${q}`];
+            const card = document.getElementById(`q${q}-card`);
+            const feedback = document.getElementById(`q${q}-feedback`);
+
+            const isCorrect = userOrder.every((val, i) => val === correctOrder[i]);
+            if (isCorrect) {
+                score++;
+                feedback.className = 'answer-feedback show correct-fb';
+                feedback.textContent = '✅ Правильно!';
+                card.classList.add('correct');
+            } else {
+                feedback.className = 'answer-feedback show incorrect-fb';
+                const correctText = correctOrder.map((t, i) => `${i + 1}. ${t}`).join('<br>');
+                feedback.innerHTML = `❌ Неверно. Правильный порядок:<br>${correctText}`;
+                card.classList.add('incorrect');
+            }
+            // Отключаем кнопки
+            const buttons = card.querySelectorAll('.order-arrows button');
+            buttons.forEach(btn => { btn.disabled = true; btn.style.opacity = '0.3'; });
+        });
+
+        // Результат
+        const pct = Math.round((score / total) * 100);
+        const resultContainer = document.getElementById('resultContainer');
+        resultContainer.style.display = 'block';
+
+        let grade, emoji, colorClass;
+        if (pct >= 90) {
+            grade = 'Отлично! 🏆';
+            emoji = '🌟🎉🌿';
+            colorClass = 'excellent';
+        } else if (pct >= 70) {
+            grade = 'Хорошо! 👍';
+            emoji = '😊👏';
+            colorClass = 'good';
+        } else if (pct >= 50) {
+            grade = 'Удовлетворительно 📝';
+            emoji = '🤔📖';
+            colorClass = 'satisfactory';
+        } else {
+            grade = 'Неудовлетворительно ⚠️';
+            emoji = '😢📚';
+            colorClass = 'bad';
+        }
+
+        document.getElementById('resultEmoji').textContent = emoji;
+        document.getElementById('resultGrade').textContent = grade;
+        document.getElementById('resultGrade').style.color =
+            colorClass === 'excellent' ? '#2e7d32' :
+            colorClass === 'good' ? '#1565c0' :
+            colorClass === 'satisfactory' ? '#ef6c00' : '#c62828';
+
+        document.getElementById('resultScore').innerHTML =
+            `Правильных ответов: <strong>${score}</strong> из <strong>${total}</strong> (${pct}%)`;
+
+        resultContainer.className = 'result-container ' + colorClass;
+
+        setTimeout(() => {
+            document.getElementById('resultBarFill').className = 'result-bar-fill ' + colorClass;
+            document.getElementById('resultBarFill').style.width = pct + '%';
+        }, 300);
+
+        resultContainer.scrollIntoView({ behavior: 'smooth' });
+
+        // Остановить таймер
+        clearInterval(timerInterval);
+    }
+
+    function getCorrectLabelSingle(q) {
+        const labels = {
+            q1: 'б) камень', q2: 'в) экология', q5: 'б) обладает разумом',
+            q7: 'б) Территория для охраны природы', q8: 'б) из веществ',
+            q11: 'б) испарение', q12: 'б) солнечному теплу и силе тяжести',
+            q13: 'б) верхний плодородный слой земли',
+            q16: 'в) углекислый газ', q18: 'в) корень',
+            q19: 'б) поглощают углекислый газ и выделяют кислород',
+            q21: 'б) земноводные', q24: 'а) последовательность поедания',
+            q25: 'в) растительноядными', q26: 'б) нервная',
+            q29: 'в) кровеносная', q30: 'б) укрепление организма',
+            q31: 'г) вода', q33: 'в) позвонить 101 или 112',
+            q36: 'б) под отдельно стоящим деревом',
+            q37: 'б) полезные ископаемые, леса, воды',
+            q40: 'б) защита от вредного воздействия среды'
+        };
+        return labels[`q${q}`] || '';
+    }
+
+    function getCheckboxLabel(q, val) {
+        const checkbox = document.querySelector(`input[name="q${q}"][value="${val}"]`);
+        if (checkbox) {
+            const span = checkbox.parentElement.querySelector('span');
+            return span ? span.textContent : val;
+        }
+        return val;
+    }
+
+    function disableInputs(card) {
+        card.querySelectorAll('input').forEach(input => {
+            input.disabled = true;
+        });
+    }
+
+    function retryTest() {
+        if (!confirm('Вы уверены, что хотите начать тест заново?')) return;
+
+        // Сброс radio
+        document.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.checked = false;
+            r.disabled = false;
+        });
+        // Сброс checkbox
+        document.querySelectorAll('input[type="checkbox"]').forEach(c => {
+            c.checked = false;
+            c.disabled = false;
+        });
+        // Сброс select
+        document.querySelectorAll('.match-select').forEach(s => {
+            s.selectedIndex = 0;
+            s.disabled = false;
+            s.style.borderColor = '#c8e6c9';
+            s.style.background = 'white';
+        });
+        // Сброс order
+        ['q6', 'q14', 'q23', 'q32'].forEach(qId => {
+            const container = document.getElementById(qId + '-order');
+            const items = container.querySelectorAll('.order-item');
+            // Восстановление начального порядка (перемешанный)
+            const originalOrders = {
+                q6: ['Представление нового (воображение)', 'Обдумывание (мышление)', 'Восприятие информации органами чувств', 'Запоминание (память)'],
+                q14: ['Накопление перегноя от отмерших растений и животных', 'Формирование плодородного слоя почвы', 'Разрушение горных пород под действием солнца, воды, ветра', 'Появление лишайников и мхов'],
+                q23: ['Куколка', 'Взрослое насекомое (имаго)', 'Яйцо', 'Личинка (гусеница)'],
+                q32: ['Кишечник', 'Желудок', 'Рот', 'Пищевод']
+            };
+            const texts = originalOrders[qId];
+            items.forEach((item, i) => {
+                item.querySelector('.order-text').textContent = texts[i];
+                const btns = item.querySelectorAll('.order-arrows button');
+                btns.forEach(btn => {
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                });
+            });
+            renumberOrder(qId);
+        });
+
+        // Сброс feedback
+        document.querySelectorAll('.answer-feedback').forEach(f => {
+            f.className = 'answer-feedback';
+            f.textContent = '';
+        });
+
+        // Сброс карточек
+        document.querySelectorAll('.question-card').forEach(c => {
+            c.classList.remove('correct', 'incorrect');
+        });
+
+        // Сброс результата
+        document.getElementById('resultContainer').style.display = 'none';
+        document.getElementById('resultBarFill').style.width = '0%';
+
+        // Сброс прогресса
+        answeredCount = 0;
+        document.getElementById('progressBar').style.width = '0%';
+        document.getElementById('progressText').textContent = '0';
+
+        // Сброс таймера
+        seconds = 0;
+        document.getElementById('timerText').textContent = '00:00';
+        startTimer();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
